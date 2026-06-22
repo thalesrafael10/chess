@@ -170,7 +170,10 @@ public class ChessMatch {
     private ChessPiece makeMove(Piece piece, Position target) {
         Position source = piece.getPosition();
         ChessPiece movingPiece = (ChessPiece) piece;
-        Piece capturedPiece = board.removePiece(target);
+        Piece capturedPiece = null;
+        if (board.thereIsAPiece(target)) {
+            capturedPiece = board.removePiece(target);
+        }
         board.removePiece(source);
         board.placePiece(piece, target);
         piece.increaseMoveCount();
